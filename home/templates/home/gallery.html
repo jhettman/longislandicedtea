@@ -1,0 +1,57 @@
+{% extends "home/base.html" %}
+
+{% block title %}Gallery - Long Island Iced Tea{% endblock %}
+
+{% block content %}
+  <form class="filters" method="get">
+    <div>
+      <label for="tag">Tags</label>
+      <select name="tag" id="tag" multiple size="1">
+        {% for tag in all_tags %}
+          <option value="{{ tag.name }}" {% if tag.name in selected_tags %}selected{% endif %}>{{ tag.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="user">Submitted by</label>
+      <select name="user" id="user">
+        <option value="">Anyone</option>
+        {% for u in all_users %}
+          <option value="{{ u.username }}" {% if u.username == selected_user %}selected{% endif %}>{{ u.username }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="date_from">From</label>
+      <input type="date" name="date_from" id="date_from" value="{{ date_from }}">
+    </div>
+    <div>
+      <label for="date_to">To</label>
+      <input type="date" name="date_to" id="date_to" value="{{ date_to }}">
+    </div>
+    <button type="submit">Filter</button>
+    <a href="{% url 'home:gallery' %}">Clear</a>
+  </form>
+
+  {% if photos %}
+    <div class="grid">
+      {% for photo in photos %}
+        <div class="card">
+          <img src="{{ photo.image.url }}" alt="{{ photo.title }}" style="cursor: zoom-in;"
+               data-modal-src="{{ photo.image.url }}" data-modal-alt="{{ photo.title }}">
+          <div class="body">
+            <strong>{{ photo.title|default:"Untitled" }}</strong>
+            <div class="meta">by {{ photo.uploaded_by.username }} on {{ photo.created_at|date:"M j, Y" }}</div>
+            <div class="meta">
+              {% for tag in photo.tags.all %}
+                <a class="tag" href="?tag={{ tag.name }}">{{ tag.name }}</a>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">No photos match these filters yet.</p>
+  {% endif %}
+{% endblock %}

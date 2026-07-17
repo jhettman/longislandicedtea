@@ -1,0 +1,27 @@
+{% extends "home/base.html" %}
+
+{% block title %}Long Island Iced Tea{% endblock %}
+
+{% block content %}
+  {% if photo %}
+    <div class="card" style="max-width: 640px; margin: 0 auto;">
+      <img src="{{ photo.image.url }}" alt="{{ photo.title }}" class="featured-img" style="cursor: zoom-in;"
+           data-modal-src="{{ photo.image.url }}" data-modal-alt="{{ photo.title }}">
+      <div class="body">
+        <strong>{{ photo.title|default:"Untitled" }}</strong>
+        <div class="meta">by {{ photo.uploaded_by.username }} on {{ photo.created_at|date:"M j, Y" }}</div>
+        <div class="meta">
+          {% for tag in photo.tags.all %}
+            <a class="tag" href="{% url 'home:gallery' %}?tag={{ tag.name }}">{{ tag.name }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <p style="text-align: center; margin-top: 1.5rem;">
+      <a class="btn" href="{% url 'home:home' %}">Show another</a>
+      <a href="{% url 'home:gallery' %}" style="margin-left: 1rem;">Browse full gallery &rarr;</a>
+    </p>
+  {% else %}
+    <p class="empty">No photos have been uploaded yet.</p>
+  {% endif %}
+{% endblock %}

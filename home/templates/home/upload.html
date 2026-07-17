@@ -1,0 +1,12 @@
+{% extends "home/base.html" %}
+
+{% block title %}Upload - Long Island Iced Tea{% endblock %}
+
+{% block content %}
+  <h1>Upload a photo</h1>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Upload</button>
+  </form>
+{% endblock %}
